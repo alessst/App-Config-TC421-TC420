@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TC420 & TC421 Studio</title>
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-surface: #111827;
+      --bg-elevated: #1a2234;
+      --bg-input: #0c1220;
+      --border: #232f46;
+      --border-hover: #3b4f73;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --ch1: #f8fafc;
+      --ch2: #38bdf8;
+      --ch3: #f87171;
+      --ch4: #4ade80;
+      --ch5: #c084fc;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.45;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .dot.online { background: var(--success); box-shadow: 0 0 6px var(--success); }
+    .dot.offline { background: var(--warning); }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      color: var(--text-main);
+      background: var(--bg-elevated);
+    }
+
+    .btn:hover { background: #243047; }
+    .btn-primary { background: var(--accent); color: #fff; font-weight: 600; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-success { background: var(--success); color: #052e16; font-weight: 600; }
+    .btn-success:hover { background: #059669; color: #fff; }
+    .btn-danger { background: transparent; border-color: rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-muted); }
+    .btn-ghost:hover { color: var(--text-main); border-color: var(--border-hover); background: var(--bg-elevated); }
+    .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus { border-color: var(--accent); }
+
+    label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    /* Profile Toolbar */
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .field-inline {
+      min-width: 170px;
+    }
+
+    /* Chart Card */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-title h2 {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .card-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .channel-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .ch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .ch-pill:hover { border-color: var(--border-hover); color: var(--text-main); }
+    .ch-pill.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--text-main);
+    }
+
+    .ch-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      height: 310px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    canvas#curveCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .chart-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-content { display: none; padding-top: 6px; }
+    .tab-content.active { display: block; }
+
+    /* Table */
+    .table-container {
+      max-height: 380px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-input);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background: var(--bg-elevated);
+      z-index: 2;
+    }
+
+    th, td {
+      padding: 7px 10px;
+      text-align: center;
+      border-bottom: 1px solid #1b2538;
+    }
+
+    tbody tr:hover { background: rgba(59, 130, 246, 0.06); }
+
+    td input[type="number"] {
+      width: 64px;
+      text-align: center;
+      padding: 4px 6px;
+    }
+
+    /* Live Sliders */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .slider-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Logs & Hex */
+    .log-box {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: #a7f3d0;
+      height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    .hex-dump {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.76rem;
+      color: #93c5fd;
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    /* Drawer (Connection & Device Settings) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 380px;
+      max-width: 92vw;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .drawer-section h3 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .target-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .target-item:hover { border-color: var(--border-hover); }
+    .target-item input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .target-item strong { font-size: 0.85rem; display: block; color: var(--text-main); }
+    .target-item span { font-size: 0.74rem; color: var(--text-muted); }
+
+    .field-stack { display: flex; flex-direction: column; gap: 12px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hover);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: var(--danger); color: #fecaca; }
+
+    @media (max-width: 768px) {
+      main { padding: 14px; }
+      header { padding: 12px 14px; }
+      .toolbar { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <div class="brand">
+      <div class="brand-mark">TC</div>
+      <div>
+        <h1>TC420 & TC421 Studio.</h1>
+        <span>Controlador de Iluminação LED</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="status-pill" id="usbStatusBadge">
+        <span class="dot" id="usbDot"></span>
+        <span id="usbStatusText">USB: Inativo</span>
+      </div>
+      <div class="status-pill" id="wifiStatusBadge">
+        <span class="dot" id="wifiDot"></span>
+        <span id="wifiStatusText">Wi-Fi: Inativo</span>
+      </div>
+      <button class="btn btn-ghost" onclick="scanDevices()">Detectar</button>
+      <button class="btn btn-ghost" onclick="toggleDrawer(true)">Conexão</button>
+      <button class="btn btn-success" onclick="uploadProfileToDevices()">Enviar Perfil</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+
+    <!-- Profile & Quick Presets Toolbar -->
+    <section class="toolbar">
+      <div class="toolbar-group">
+        <div class="field-inline">
+          <label for="profileSelect">Perfil Salvo</label>
+          <select id="profileSelect" onchange="loadSelectedProfile()"></select>
+        </div>
+        <div class="field-inline" style="min-width:130px; max-width:150px;">
+          <label for="profileNameInput">Nome no LCD (máx. 8)</label>
+          <input type="text" id="profileNameInput" value="Normal" maxlength="8" />
+        </div>
+        <button class="btn" onclick="saveCurrentProfile()">Salvar</button>
+        <button class="btn btn-ghost" onclick="exportJsonFile()">Exportar JSON</button>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="field-inline" style="min-width:180px;">
+          <label for="presetSelect">Curva Rápida</label>
+          <select id="presetSelect" onchange="handlePresetSelect(this)">
+            <option value="">Aplicar modelo...</option>
+            <option value="solar">Ciclo Solar (Amanhecer/Entardecer)</option>
+            <option value="planted">Aquário Plantado + Luar</option>
+            <option value="marine">Marinho (Reef Azul/UV)</option>
+            <option value="all100">Tudo 100%</option>
+            <option value="all0">Tudo 0% (Desligado)</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost" onclick="smoothActiveChannel()">Suavizar Curva</button>
+      </div>
+    </section>
+
+    <!-- Interactive Curve Card -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <h2>Curva Diária (24h / 48 pontos)</h2>
+          <p>Clique ou arraste no gráfico para ajustar a potência do canal selecionado.</p>
+        </div>
+
+        <div class="channel-pills" id="channelPills">
+          <div class="ch-pill active" data-ch="1" onclick="selectActiveChannel(1)">
+            <span class="ch-dot" style="background:var(--ch1)"></span>
+            <span id="lbl_ch1">CH1 Branco</span>
+          </div>
+          <div class="ch-pill" data-ch="2" onclick="selectActiveChannel(2)">
+            <span class="ch-dot" style="background:var(--ch2)"></span>
+            <span id="lbl_ch2">CH2 Azul</span>
+          </div>
+          <div class="ch-pill" data-ch="3" onclick="selectActiveChannel(3)">
+            <span class="ch-dot" style="background:var(--ch3)"></span>
+            <span id="lbl_ch3">CH3 Vermelho</span>
+          </div>
+          <div class="ch-pill" data-ch="4" onclick="selectActiveChannel(4)">
+            <span class="ch-dot" style="background:var(--ch4)"></span>
+            <span id="lbl_ch4">CH4 Verde</span>
+          </div>
+          <div class="ch-pill" data-ch="5" onclick="selectActiveChannel(5)">
+            <span class="ch-dot" style="background:var(--ch5)"></span>
+            <span id="lbl_ch5">CH5 UV/Aux</span>
+          </div>
+          <div class="ch-pill" data-ch="0" onclick="selectActiveChannel(0)">
+            <span class="ch-dot" style="background:linear-gradient(135deg,#fff,#38bdf8,#f87171)"></span>
+            <span>Todos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="curveCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Bottom Tabs -->
+    <section class="card">
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="switchTab('tab-memory', this)">💾 Memória do Aparelho & Potência Agora</button>
+        <button class="tab-btn" onclick="switchTab('tab-table', this)">📋 Tabela de Horários</button>
+        <button class="tab-btn" onclick="switchTab('tab-multibank', this)">📚 Múltiplos Ciclos (Bancos 0..63)</button>
+        <button class="tab-btn" onclick="switchTab('tab-live', this)">🎛️ Teste ao Vivo & Diagnóstico (Sem LCD)</button>
+        <button class="tab-btn" onclick="switchTab('tab-protocol', this)">🔬 Inspetor Hex</button>
+        <button class="tab-btn" onclick="switchTab('tab-help', this)">❓ Ajuda</button>
+      </div>
+
+      <!-- TAB 0: DEVICE MEMORY MIRROR & REALTIME OUTPUT ESTIMATOR -->
+      <div id="tab-memory" class="tab-content active">
+        <div class="chart-footer" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="font-size:0.95rem; display:block;">Espelho da Memória Interna dos Controladores & Saída em Tempo Real</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">
+              Veja exatamente quais ciclos foram confirmados pela memória Flash de cada aparelho e qual a potência (CH1 a CH5) que ele está entregando neste exato minuto (<strong id="liveClockLabel">--:--:--</strong>).
+            </span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="fetchDeviceMemoryState()">🔄 Atualizar Estado</button>
+        </div>
+
+        <div id="deviceMemoryCardsContainer" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:14px;"></div>
+      </div>
+
+      <!-- TAB 1: TABLE -->
+      <div id="tab-table" class="tab-content">
+        <div class="chart-footer" style="margin-bottom:12px;">
+          <span style="font-size:0.8rem; color:var(--text-muted);">
+            48 intervalos de 30 minutos compatíveis com TC420 e TC421.
+          </span>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+              <input type="checkbox" id="chkOptimizeTc420" style="width:auto;" />
+              <span>Otimizar pontos repetidos (TC420)</span>
+            </label>
+            <button class="btn btn-primary btn-sm" onclick="addCurrentCurveToBankQueue()">➕ Adicionar Curva Atual à Fila de Ciclos</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Horário</th>
+                <th style="color:var(--ch1)">CH1 (%)</th>
+                <th style="color:var(--ch2)">CH2 (%)</th>
+                <th style="color:var(--ch3)">CH3 (%)</th>
+                <th style="color:var(--ch4)">CH4 (%)</th>
+                <th style="color:var(--ch5)">CH5 (%)</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="stepsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: MULTI-BANK (MÚLTIPLOS CICLOS NO MESMO APARELHO) -->
+      <div id="tab-multibank" class="tab-content">
+        <div class="chart-footer" style="margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <div>
+            <strong style="font-size:0.92rem; display:block;">Programar Vários Ciclos (Modos / Bancos) no Controlador</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted);">
+              O TC420 e o TC421 suportam gravar vários modos na memória interna (Banco 0, Banco 1, Banco 2...). Monte sua lista abaixo e envie todos de uma vez!
+            </span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost" onclick="addSavedProfileToBankQueue()">➕ Adicionar Perfil Salvo</button>
+            <button class="btn btn-ghost" onclick="addCurrentCurveToBankQueue()">➕ Adicionar Curva Atual do Gráfico</button>
+            <button class="btn btn-success" onclick="uploadMultiBankQueue()">🚀 Gravar Todos os Ciclos no Aparelho</button>
+          </div>
+        </div>
+
+        <div id="multiBankListContainer" style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+      </div>
+
+      <!-- TAB 3: LIVE PREVIEW & HARDWARE DIAGNOSTIC (PARA DISPLAY QUEBRADO) -->
+      <div id="tab-live" class="tab-content">
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div>
+            <strong style="color:var(--accent); font-size:0.9rem;">🛠️ Diagnóstico para Controlador com Display LCD Apagado/Zoado</strong>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">
+              Mesmo sem enxergar a tela do aparelho, você pode testar a resposta do chip via USB (Ping ACK) ou piscar os canais 1 a 5 em sequência para confirmar que as saídas MOSFET estão funcionando.
+            </p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="runDiagnostic('ping')">📡 Testar Chip & Sincronizar Hora (Ping ACK)</button>
+            <button class="btn btn-success" onclick="runDiagnostic('sweep')">💡 Piscar Canais 1 a 5 em Sequência (Teste Físico)</button>
+          </div>
+        </div>
+
+        <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">
+          Ou ajuste os canais manualmente em tempo real abaixo sem alterar a programação salva na memória:
+        </p>
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-header"><strong style="color:var(--ch1)">Canal 1</strong><span id="val_live_1">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider_live_1" oninput="onLiveSliderChange()" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-header"><strong style="color:var(--ch2)">Canal 2</strong><span id="val_live_2">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider_live_2" oninput="onLiveSliderChange()" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-header"><strong style="color:var(--ch3)">Canal 3</strong><span id="val_live_3">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider_live_3" oninput="onLiveSliderChange()" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-header"><strong style="color:var(--ch4)">Canal 4</strong><span id="val_live_4">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider_live_4" oninput="onLiveSliderChange()" />
+          </div>
+          <div class="slider-card">
+            <div class="slider-header"><strong style="color:var(--ch5)">Canal 5</strong><span id="val_live_5">50%</span></div>
+            <input type="range" min="0" max="100" value="50" id="slider_live_5" oninput="onLiveSliderChange()" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="sendLivePreview(false)">⚡ Aplicar Agora</button>
+          <button class="btn btn-ghost" onclick="sendLivePreview(true)">⏹️ Voltar ao Modo Automático</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: PROTOCOL INSPECTOR -->
+      <div id="tab-protocol" class="tab-content">
+        <div class="chart-footer" style="margin-bottom:12px;">
+          <span style="font-size:0.8rem; color:var(--text-muted);">Pacotes binários de 64 bytes gerados a partir da curva atual.</span>
+          <button class="btn btn-ghost btn-sm" onclick="refreshPacketInspector()">Atualizar Hex</button>
+        </div>
+        <div id="packetInspectorOutput" style="display:grid; gap:12px;"></div>
+      </div>
+
+      <!-- TAB 5: HELP -->
+      <div id="tab-help" class="tab-content">
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:14px; font-size:0.84rem;">
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:14px;">
+            <strong style="color:var(--accent); display:block; margin-bottom:6px;">USB Nativo (TC420 e TC421)</strong>
+            <p style="color:var(--text-muted);">O TC421 (<code>0483:5750</code>) e o TC420 (<code>0888:4000</code>) funcionam <b>Plug & Play</b> pelo driver HID nativo do Windows. Não precisa instalar drivers extras.</p>
+          </div>
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:14px;">
+            <strong style="color:var(--success); display:block; margin-bottom:6px;">Como Usar Sem Display LCD</strong>
+            <p style="color:var(--text-muted);">No mini-terminal abaixo você vê toda resposta hexadecimal do controlador (ex: <code>88 85</code> no TC421 ou <code>00</code> no TC420). Se gravar apenas 1 ciclo no <b>Banco 0</b> (após clicar em Limpar Memória), o aparelho roda esse ciclo automaticamente 24h por dia sem precisar apertar botões no painel dele!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINI TERMINAL SEMPRE VISÍVEL (RETORNO EM TEMPO REAL DO HARDWARE) -->
+    <section class="card" style="padding:14px 18px;">
+      <div class="chart-footer" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="width:10px; height:10px; border-radius:50%; background:var(--success); display:inline-block; box-shadow:0 0 8px var(--success);"></span>
+          <strong style="font-size:0.88rem; letter-spacing:0.02em;">📟 Mini-Terminal de Retorno do Controlador (TX / RX / Diagnóstico)</strong>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="runDiagnostic('ping')">📡 Ping USB (Testar Resposta)</button>
+          <button class="btn btn-ghost btn-sm" onclick="runDiagnostic('sweep')">💡 Testar Canais 1..5</button>
+          <button class="btn btn-ghost btn-sm" onclick="clearLog()">🧹 Limpar Terminal</button>
+        </div>
+      </div>
+      <div class="log-box" id="logConsole" style="height:175px;">Pronto. Conecte o TC420 ou TC421 via USB e clique em "Ping USB" ou "Enviar Perfil" para ver a resposta do hardware aqui.</div>
+    </section>
+
+  </main>
+
+  <!-- Connection & Device Settings Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="settingsDrawer">
+    <div class="drawer-header">
+      <h2 style="font-size:0.95rem;">Conexão e Dispositivos</h2>
+      <button class="btn btn-ghost btn-sm" onclick="toggleDrawer(false)">Fechar</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h3>Controladores de Destino</h3>
+        <label class="target-item">
+          <input type="checkbox" id="chk_tc421_usb" checked />
+          <div>
+            <strong>TC421 via USB (Plug & Play)</strong>
+            <span>Driver HID Nativo (VID 0483:5750)</span>
+          </div>
+        </label>
+        <label class="target-item">
+          <input type="checkbox" id="chk_tc421_wifi" />
+          <div>
+            <strong>TC421 via Wi-Fi</strong>
+            <span>UDP Porta 5000</span>
+          </div>
+        </label>
+        <label class="target-item">
+          <input type="checkbox" id="chk_tc420_usb" />
+          <div>
+            <strong>TC420 via USB (Plug & Play)</strong>
+            <span>Driver HID Nativo (VID 0888:4000)</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Parâmetros de Rede e Memória</h3>
+        <div class="field-stack">
+          <div>
+            <label for="wifiIpInput">IP / Broadcast do TC421</label>
+            <input type="text" id="wifiIpInput" value="255.255.255.255" placeholder="255.255.255.255 ou 192.168.1.x" />
+          </div>
+          <div>
+            <label for="wifiMacInput">MAC Address (12 caracteres)</label>
+            <input type="text" id="wifiMacInput" placeholder="Detectado via UDP" maxlength="12" />
+          </div>
+          <div>
+            <label for="bankInput">Banco de Memória (0 a 63)</label>
+            <input type="number" id="bankInput" value="0" min="0" max="63" />
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <h3>Manutenção</h3>
+        <div class="field-stack">
+          <button class="btn btn-primary" onclick="syncTimeDevices()">Sincronizar Relógio</button>
+          <button class="btn btn-danger" onclick="clearDeviceModes()">Limpar Memória dos Selecionados</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    let stepsData = [];
+    let activeChannel = 1;
+    let isDraggingChart = false;
+    let toastTimer = null;
+
+    const CH_COLORS = {
+      1: '#f8fafc',
+      2: '#38bdf8',
+      3: '#f87171',
+      4: '#4ade80',
+      5: '#c084fc'
+    };
+
+    function toggleDrawer(open) {
+      document.getElementById('settingsDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function initDefaultSteps() {
+      stepsData = [];
+      for (let i = 0; i < 48; i++) {
+        const hr = String(Math.floor(i / 2)).padStart(2, '0');
+        const mn = i % 2 === 0 ? '00' : '30';
+        stepsData.push({ time: `${hr}:${mn}`, ch1: 0, ch2: 0, ch3: 0, ch4: 0, ch5: 0 });
+      }
+    }
+
+    function logMsg(msg, isError = false) {
+      const box = document.getElementById('logConsole');
+      const now = new Date().toLocaleTimeString();
+      const tag = isError ? '[ERRO]' : '[OK]';
+      box.textContent = `[${now}] ${tag} ${msg}\n` + box.textContent;
+      showToast(msg, isError);
+    }
+
+    function clearLog() {
+      document.getElementById('logConsole').textContent = '';
+    }
+
+    function getSelectedTargets() {
+      const targets = [];
+      if (document.getElementById('chk_tc420_usb').checked) targets.push('tc420_usb');
+      if (document.getElementById('chk_tc421_wifi').checked) targets.push('tc421_wifi');
+      if (document.getElementById('chk_tc421_usb').checked) targets.push('tc421_usb');
+      return targets;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('stepsTableBody');
+      tbody.innerHTML = '';
+      stepsData.forEach((step, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="color:var(--text-muted)">${idx + 1}</td>
+          <td><strong>${step.time}</strong></td>
+          ${[1, 2, 3, 4, 5].map(c => `
+            <td>
+              <input type="number" min="0" max="100" value="${step['ch' + c]}"
+                onchange="updateStepCell(${idx}, ${c}, this.value)" />
+            </td>
+          `).join('')}
+          <td>
+            <button class="btn btn-ghost btn-sm" onclick="copyRowToNext(${idx})" title="Copiar para o próximo horário">Copiar abaixo</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updateStepCell(idx, ch, val) {
+      stepsData[idx]['ch' + ch] = Math.max(0, Math.min(100, parseInt(val || '0', 10)));
+      drawChart();
+    }
+
+    function copyRowToNext(idx) {
+      if (idx + 1 < stepsData.length) {
+        for (let c = 1; c <= 5; c++) stepsData[idx + 1]['ch' + c] = stepsData[idx]['ch' + c];
+        renderTable();
+        drawChart();
+      }
+    }
+
+    function selectActiveChannel(ch) {
+      activeChannel = ch;
+      document.querySelectorAll('.ch-pill').forEach(el => {
+        el.classList.toggle('active', parseInt(el.dataset.ch, 10) === ch);
+      });
+      drawChart();
+    }
+
+    function drawChart() {
+      const canvas = document.getElementById('curveCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const padLeft = 42, padRight = 18, padTop = 18, padBottom = 28;
+      const w = canvas.width - padLeft - padRight;
+      const h = canvas.height - padTop - padBottom;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = '#1b263b';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px Inter, Segoe UI, sans-serif';
+      ctx.lineWidth = 1;
+
+      for (let pct = 0; pct <= 100; pct += 25) {
+        const y = padTop + h - (pct / 100) * h;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + w, y);
+        ctx.stroke();
+        ctx.fillText(`${pct}%`, 6, y + 4);
+      }
+
+      for (let i = 0; i < 48; i += 4) {
+        const x = padLeft + (i / 47) * w;
+        ctx.beginPath();
+        ctx.moveTo(x, padTop);
+        ctx.lineTo(x, padTop + h);
+        ctx.stroke();
+        ctx.fillText(stepsData[i].time, x - 14, padTop + h + 18);
+      }
+
+      for (let c = 1; c <= 5; c++) {
+        const isFocused = (activeChannel === 0 || activeChannel === c);
+        ctx.strokeStyle = CH_COLORS[c];
+        ctx.lineWidth = isFocused ? 2.4 : 1.1;
+        ctx.globalAlpha = isFocused ? 1.0 : 0.22;
+
+        ctx.beginPath();
+        for (let i = 0; i < 48; i++) {
+          const x = padLeft + (i / 47) * w;
+          const y = padTop + h - (stepsData[i]['ch' + c] / 100) * h;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        if (isFocused) {
+          ctx.fillStyle = CH_COLORS[c];
+          for (let i = 0; i < 48; i++) {
+            const x = padLeft + (i / 47) * w;
+            const y = padTop + h - (stepsData[i]['ch' + c] / 100) * h;
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      ctx.globalAlpha = 1.0;
+    }
+
+    function applyCanvasPointer(e) {
+      const canvas = document.getElementById('curveCanvas');
+      const rect = canvas.getBoundingClientRect();
+      const padLeft = 42, padRight = 18, padTop = 18, padBottom = 28;
+      const w = canvas.width - padLeft - padRight;
+      const h = canvas.height - padTop - padBottom;
+
+      let idx = Math.round(((e.clientX - rect.left - padLeft) / w) * 47);
+      idx = Math.max(0, Math.min(47, idx));
+
+      let pct = Math.round(((padTop + h - (e.clientY - rect.top)) / h) * 100);
+      pct = Math.max(0, Math.min(100, pct));
+
+      if (activeChannel === 0) {
+        for (let c = 1; c <= 5; c++) stepsData[idx]['ch' + c] = pct;
+      } else {
+        stepsData[idx]['ch' + activeChannel] = pct;
+      }
+      drawChart();
+    }
+
+    window.addEventListener('resize', drawChart);
+
+    function handlePresetSelect(selectEl) {
+      if (!selectEl.value) return;
+      applyQuickPreset(selectEl.value);
+      selectEl.value = '';
+    }
+
+    function applyQuickPreset(type) {
+      for (let i = 0; i < 48; i++) {
+        const hour = i / 2;
+        if (type === 'all100') {
+          for (let c = 1; c <= 5; c++) stepsData[i]['ch' + c] = 100;
+        } else if (type === 'all0') {
+          for (let c = 1; c <= 5; c++) stepsData[i]['ch' + c] = 0;
+        } else if (type === 'solar') {
+          let intensity = 0;
+          if (hour >= 6.5 && hour <= 20.5) {
+            intensity = Math.round(Math.sin(((hour - 6.5) / 14) * Math.PI) * 100);
+          }
+          for (let c = 1; c <= 5; c++) stepsData[i]['ch' + c] = intensity;
+        } else if (type === 'planted') {
+          let w = 0, b = 3, r = 0, g = 0, uv = 0;
+          if (hour >= 7 && hour <= 19) {
+            const s = Math.sin(((hour - 7) / 12) * Math.PI);
+            w = Math.round(s * 100);
+            b = Math.max(5, Math.round(s * 80));
+            r = Math.round(s * 95);
+            g = Math.round(s * 85);
+            uv = Math.round(s * 60);
+          } else if (hour > 19 && hour <= 22.5) {
+            b = 15;
+          }
+          stepsData[i].ch1 = w; stepsData[i].ch2 = b; stepsData[i].ch3 = r; stepsData[i].ch4 = g; stepsData[i].ch5 = uv;
+        } else if (type === 'marine') {
+          let w = 0, b = 8, r = 0, g = 0, uv = 5;
+          if (hour >= 8 && hour <= 21) {
+            const s = Math.sin(((hour - 8) / 13) * Math.PI);
+            w = Math.round(s * 45);
+            b = Math.round(15 + s * 85);
+            r = Math.round(s * 20);
+            g = Math.round(s * 25);
+            uv = Math.round(10 + s * 90);
+          }
+          stepsData[i].ch1 = w; stepsData[i].ch2 = b; stepsData[i].ch3 = r; stepsData[i].ch4 = g; stepsData[i].ch5 = uv;
+        }
+      }
+      renderTable();
+      drawChart();
+      logMsg(`Modelo '${type}' aplicado.`);
+    }
+
+    function smoothActiveChannel() {
+      const chs = activeChannel === 0 ? [1, 2, 3, 4, 5] : [activeChannel];
+      chs.forEach(c => {
+        const copy = stepsData.map(s => s['ch' + c]);
+        for (let i = 1; i < 47; i++) {
+          stepsData[i]['ch' + c] = Math.round((copy[i - 1] + copy[i] * 2 + copy[i + 1]) / 4);
+        }
+      });
+      renderTable();
+      drawChart();
+      logMsg('Curva suavizada.');
+    }
+
+    async function scanDevices() {
+      logMsg('Procurando controladores...');
+      const wifi_ip = document.getElementById('wifiIpInput').value;
+      try {
+        const res = await fetch('/api/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ wifi_ip })
+        });
+        const data = await res.json();
+
+        const usbDot = document.getElementById('usbDot');
+        const usbText = document.getElementById('usbStatusText');
+        if (data.usb.connected) {
+          usbDot.className = 'dot online';
+          const devModels = (data.usb.devices || []).map(d => `${d.model} [${d.vid_pid}]`).join(', ');
+          usbText.textContent = `USB: ${devModels || data.usb.vid_pid}`;
+          logMsg(data.usb.message);
+
+          if (data.usb.devices && data.usb.devices.length) {
+            const has421 = data.usb.devices.some(d => d.model === 'TC421');
+            const has420 = data.usb.devices.some(d => d.model === 'TC420');
+            document.getElementById('chk_tc421_usb').checked = has421;
+            document.getElementById('chk_tc420_usb').checked = has420;
+          }
+        } else {
+          usbDot.className = 'dot offline';
+          usbText.textContent = 'USB: Offline';
+          logMsg(`USB: ${data.usb.message}`, true);
+        }
+
+        const wifiDot = document.getElementById('wifiDot');
+        const wifiText = document.getElementById('wifiStatusText');
+        if (data.wifi.connected) {
+          wifiDot.className = 'dot online';
+          wifiText.textContent = `Wi-Fi: ${data.wifi.ip}`;
+          document.getElementById('wifiMacInput').value = data.wifi.mac;
+          logMsg(data.wifi.message);
+        } else {
+          wifiDot.className = 'dot offline';
+          wifiText.textContent = 'Wi-Fi: Offline';
+          logMsg(`Wi-Fi: ${data.wifi.message}`, true);
+        }
+      } catch (err) {
+        logMsg('Erro ao escanear: ' + err.message, true);
+      }
+    }
+
+    async function fetchProfilesList(selectFilename = null) {
+      const res = await fetch('/api/profiles');
+      const data = await res.json();
+      const sel = document.getElementById('profileSelect');
+      sel.innerHTML = '';
+      data.profiles.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.filename;
+        opt.textContent = `${p.name} (${p.filename})`;
+        sel.appendChild(opt);
+      });
+      if (selectFilename) sel.value = selectFilename;
+      if (sel.value) await loadSelectedProfile();
+    }
+
+    async function loadSelectedProfile() {
+      const filename = document.getElementById('profileSelect').value;
+      if (!filename) return;
+      const res = await fetch(`/api/profiles/${encodeURIComponent(filename)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById('profileNameInput').value = data.name || 'Normal';
+      stepsData = data.steps;
+      renderTable();
+      drawChart();
+      logMsg(`Perfil '${data.name}' carregado.`);
+    }
+
+    async function saveCurrentProfile() {
+      const name = document.getElementById('profileNameInput').value.trim() || 'Custom';
+      const res = await fetch('/api/profiles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, steps: stepsData })
+      });
+      const data = await res.json();
+      if (data.success) {
+        logMsg(data.message);
+        await fetchProfilesList(data.filename);
+      } else {
+        logMsg('Erro ao salvar perfil.', true);
+      }
+    }
+
+    function exportJsonFile() {
+      const name = (document.getElementById('profileNameInput').value.trim() || 'Normal').slice(0, 8);
+      const modelValues = [];
+      stepsData.forEach(s => modelValues.push(s.time, s.ch1, s.ch2, s.ch3, s.ch4, s.ch5));
+      const payload = {
+        ProjectPath: "",
+        ProjectName: name,
+        ModelSet: { ModelNaam: { ModelItemName: name, ModelValues: modelValues } }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `profile-${name.toLowerCase()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      logMsg('Arquivo JSON exportado.');
+    }
+
+    async function syncTimeDevices() {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      const res = await fetch('/api/sync-time', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targets,
+          mac: document.getElementById('wifiMacInput').value.trim(),
+          wifi_ip: document.getElementById('wifiIpInput').value.trim()
+        })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        if (r.success) logMsg(`[${r.mode}] Relógio sincronizado (${r.timestamp})`);
+        else logMsg(`[${r.mode}] Falha: ${r.error}`, true);
+      });
+      await fetchDeviceMemoryState();
+    }
+
+    async function clearDeviceModes() {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      if (!confirm('Apagar todos os modos da memória dos controladores selecionados?')) return;
+      const res = await fetch('/api/clear-modes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targets,
+          mac: document.getElementById('wifiMacInput').value.trim(),
+          wifi_ip: document.getElementById('wifiIpInput').value.trim()
+        })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        if (r.success) logMsg(`[${r.mode}] ${r.message}`);
+        else logMsg(`[${r.mode}] Falha: ${r.error}`, true);
+      });
+      await fetchDeviceMemoryState();
+    }
+
+    async function uploadProfileToDevices() {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      const name = document.getElementById('profileNameInput').value.trim() || 'Normal';
+      const bank = parseInt(document.getElementById('bankInput').value || '0', 10);
+      const optimize_tc420 = document.getElementById('chkOptimizeTc420').checked;
+
+      logMsg(`Enviando '${name}'...`);
+      const res = await fetch('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targets, name, bank, steps: stepsData, optimize_tc420,
+          mac: document.getElementById('wifiMacInput').value.trim(),
+          wifi_ip: document.getElementById('wifiIpInput').value.trim()
+        })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        if (r.success) logMsg(`[${r.mode}] ${r.message}`);
+        else logMsg(`[${r.mode}] Falha: ${r.error}`, true);
+      });
+      await fetchDeviceMemoryState();
+    }
+
+    let liveDebounce = null;
+    function onLiveSliderChange() {
+      for (let c = 1; c <= 5; c++) {
+        document.getElementById(`val_live_${c}`).textContent = `${document.getElementById(`slider_live_${c}`).value}%`;
+      }
+      clearTimeout(liveDebounce);
+      liveDebounce = setTimeout(() => sendLivePreview(false), 180);
+    }
+
+    async function sendLivePreview(stop = false) {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      const channels = [1, 2, 3, 4, 5].map(c => parseInt(document.getElementById(`slider_live_${c}`).value, 10));
+      const res = await fetch('/api/preview', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targets, channels, stop,
+          mac: document.getElementById('wifiMacInput').value.trim(),
+          wifi_ip: document.getElementById('wifiIpInput').value.trim()
+        })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        if (r.success) logMsg(stop ? `[${r.mode}] Preview encerrado.` : `[${r.mode}] Preview: ${channels.join('% / ')}%`);
+        else logMsg(`[${r.mode}] Erro no Preview: ${r.error}`, true);
+      });
+    }
+
+    async function refreshPacketInspector() {
+      const name = document.getElementById('profileNameInput').value.trim() || 'Normal';
+      const mac = document.getElementById('wifiMacInput').value.trim() || 'A1B2C3D4E5F6';
+      const res = await fetch('/api/inspect-packets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, mac, steps: stepsData })
+      });
+      const data = await res.json();
+      document.getElementById('packetInspectorOutput').innerHTML = `
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:14px;">
+          <strong style="color:var(--ch2)">TC420 USB (64 bytes)</strong>
+          <div style="margin-top:8px;"><small>TimeSync (0x11):</small><div class="hex-dump">${data.tc420_usb.time_sync}</div></div>
+          <div style="margin-top:8px;"><small>ModeInit (0x12):</small><div class="hex-dump">${data.tc420_usb.mode_init}</div></div>
+          <div style="margin-top:8px;"><small>Passo 00:00 (0x13):</small><div class="hex-dump">${data.tc420_usb.first_step}</div></div>
+        </div>
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:14px;">
+          <strong style="color:var(--ch4)">TC421 Wi-Fi UDP 5000 (64 bytes)</strong>
+          <div style="margin-top:8px;"><small>SearchDevice (0x17):</small><div class="hex-dump">${data.tc421_wifi.search}</div></div>
+          <div style="margin-top:8px;"><small>TimeSync (0x02):</small><div class="hex-dump">${data.tc421_wifi.time_sync}</div></div>
+          <div style="margin-top:8px;"><small>ReadyLoadModel (0x01 0x01):</small><div class="hex-dump">${data.tc421_wifi.ready_load}</div></div>
+          <div style="margin-top:8px;"><small>LoadModelValue #0 (0x01 0x02):</small><div class="hex-dump">${data.tc421_wifi.first_step}</div></div>
+        </div>
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:14px;">
+          <strong style="color:var(--ch5)">TC421 USB (64 bytes)</strong>
+          <div style="margin-top:8px;"><small>ReadyLoadModel (0x01 0x01):</small><div class="hex-dump">${data.tc421_usb.ready_load}</div></div>
+          <div style="margin-top:8px;"><small>LoadModelValue #0 (0x01 0x02):</small><div class="hex-dump">${data.tc421_usb.first_step}</div></div>
+        </div>
+      `;
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+      if (tabId === 'tab-protocol') refreshPacketInspector();
+      if (tabId === 'tab-multibank') renderMultiBankQueue();
+    }
+
+    // =====================================================================
+    // DIAGNÓSTICO DE HARDWARE (PARA APARELHO COM DISPLAY LCD ZOADO/APAGADO)
+    // =====================================================================
+    async function runDiagnostic(action = 'ping') {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      logMsg(`Iniciando diagnóstico '${action.toUpperCase()}' em: ${targets.join(', ')}...`);
+      try {
+        const res = await fetch('/api/diagnostic', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            targets,
+            action,
+            mac: document.getElementById('wifiMacInput').value.trim(),
+            wifi_ip: document.getElementById('wifiIpInput').value.trim()
+          })
+        });
+        const data = await res.json();
+        data.results.forEach(r => {
+          if (r.logs && r.logs.length) {
+            r.logs.forEach(line => logMsg(line, !r.success));
+          } else if (r.error) {
+            logMsg(`[${r.mode}] Erro: ${r.error}`, true);
+          }
+        });
+      } catch (err) {
+        logMsg('Erro ao executar diagnóstico: ' + err.message, true);
+      }
+    }
+
+    // =====================================================================
+    // GERENCIADOR DE MÚLTIPLOS CICLOS (BANCOS 0, 1, 2... NO MESMO APARELHO)
+    // =====================================================================
+    let multiBankQueue = [];
+    let cachedProfilesList = [];
+
+    function renderMultiBankQueue() {
+      const container = document.getElementById('multiBankListContainer');
+      if (!container) return;
+      if (!multiBankQueue.length) {
+        container.innerHTML = `
+          <div style="background:var(--bg-input); border:1px dashed var(--border); border-radius:8px; padding:18px; text-align:center; color:var(--text-muted); font-size:0.84rem;">
+            Nenhum ciclo na fila ainda. Clique em <b>"➕ Adicionar Perfil Salvo"</b> ou <b>"➕ Adicionar Curva Atual do Gráfico"</b> para montar seus bancos (Banco 0, Banco 1, Banco 2...).
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = multiBankQueue.map((item, idx) => `
+        <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:8px; padding:10px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <span style="background:var(--accent); color:#fff; font-weight:700; font-size:0.78rem; padding:4px 10px; border-radius:6px;">
+              Banco #${idx}
+            </span>
+            <div>
+              <label style="font-size:0.72rem; display:block;">Nome no LCD (máx 8):</label>
+              <input type="text" value="${item.name}" maxlength="8" style="width:120px; padding:4px 8px;"
+                onchange="multiBankQueue[${idx}].name = this.value.trim().slice(0,8)" />
+            </div>
+            <div>
+              <label style="font-size:0.72rem; display:block;">Origem da Curva:</label>
+              <span style="font-size:0.82rem; color:var(--text-muted);">${item.sourceLabel}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm" onclick="removeBankQueueItem(${idx})">🗑️ Remover</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addCurrentCurveToBankQueue() {
+      const name = (document.getElementById('profileNameInput').value.trim() || `Ciclo${multiBankQueue.length}`).slice(0, 8);
+      const clonedSteps = JSON.parse(JSON.stringify(stepsData));
+      multiBankQueue.push({
+        name,
+        steps: clonedSteps,
+        filename: null,
+        sourceLabel: `Curva editada no gráfico (${clonedSteps.length} pontos)`
+      });
+      renderMultiBankQueue();
+      logMsg(`Ciclo '${name}' adicionado ao Banco #${multiBankQueue.length - 1} da fila.`);
+    }
+
+    function addSavedProfileToBankQueue() {
+      const sel = document.getElementById('profileSelect');
+      const filename = sel.value;
+      const label = sel.options[sel.selectedIndex]?.text || filename;
+      const defaultName = (document.getElementById('profileNameInput').value.trim() || `Ciclo${multiBankQueue.length}`).slice(0, 8);
+      multiBankQueue.push({
+        name: defaultName,
+        steps: null,
+        filename,
+        sourceLabel: `Arquivo salvo: ${label}`
+      });
+      renderMultiBankQueue();
+      logMsg(`Perfil '${label}' adicionado ao Banco #${multiBankQueue.length - 1} da fila.`);
+    }
+
+    function removeBankQueueItem(idx) {
+      multiBankQueue.splice(idx, 1);
+      renderMultiBankQueue();
+    }
+
+    async function uploadMultiBankQueue() {
+      const targets = getSelectedTargets();
+      if (!targets.length) return logMsg('Selecione ao menos um controlador em Conexão.', true);
+      if (!multiBankQueue.length) return logMsg('Adicione ao menos um ciclo na fila antes de gravar!', true);
+
+      const payloadBanks = multiBankQueue.map((item, idx) => ({
+        bank: idx,
+        name: item.name,
+        steps: item.steps,
+        filename: item.filename
+      }));
+
+      logMsg(`Gravando ${payloadBanks.length} ciclo(s) em sequência nos bancos 0..${payloadBanks.length - 1}...`);
+      const res = await fetch('/api/upload-multiple', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targets,
+          banks: payloadBanks,
+          optimize_tc420: document.getElementById('chkOptimizeTc420').checked,
+          mac: document.getElementById('wifiMacInput').value.trim(),
+          wifi_ip: document.getElementById('wifiIpInput').value.trim()
+        })
+      });
+      const data = await res.json();
+      data.results.forEach(r => {
+        if (r.logs && r.logs.length) {
+          r.logs.forEach(l => logMsg(l, !r.success));
+        }
+        if (r.success) logMsg(`✅ [${r.mode}] ${r.message}`);
+        else logMsg(`❌ [${r.mode}] Falha: ${r.error}`, true);
+      });
+      await fetchDeviceMemoryState();
+    }
+
+    // =====================================================================
+    // ESPELHO DE MEMÓRIA DO APARELHO & CÁLCULO DE POTÊNCIA EM TEMPO REAL
+    // =====================================================================
+    let deviceMemoryState = {};
+    let selectedActiveBankByMode = { tc421_usb: '0', tc421_wifi: '0', tc420_usb: '0' };
+
+    function computeRealtimeChannelOutput(steps48) {
+      if (!steps48 || !steps48.length) return [0, 0, 0, 0, 0];
+      const now = new Date();
+      const totalMins = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      const slotFloat = totalMins / 30;
+      const idx0 = Math.floor(slotFloat) % 48;
+      const idx1 = (idx0 + 1) % 48;
+      const frac = slotFloat - Math.floor(slotFloat);
+
+      const s0 = steps48[idx0] || { ch1: 0, ch2: 0, ch3: 0, ch4: 0, ch5: 0 };
+      const s1 = steps48[idx1] || s0;
+
+      // Interpolação linear suave entre o ponto atual e o próximo ponto de 30min (igual ao fade do TC420/TC421)
+      return [1, 2, 3, 4, 5].map(c => {
+        const v0 = s0['ch' + c] || 0;
+        const v1 = s1['ch' + c] || 0;
+        return Math.round(v0 + (v1 - v0) * frac);
+      });
+    }
+
+    async function fetchDeviceMemoryState() {
+      try {
+        const res = await fetch('/api/device-memory');
+        deviceMemoryState = await res.json();
+        renderDeviceMemoryCards();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function loadBankIntoEditor(mode, bankKey) {
+      const bData = deviceMemoryState?.[mode]?.banks?.[bankKey];
+      if (!bData || !bData.steps) return;
+      stepsData = JSON.parse(JSON.stringify(bData.steps));
+      document.getElementById('profileNameInput').value = bData.name || 'Normal';
+      document.getElementById('bankInput').value = bData.bank || 0;
+      renderTable();
+      drawChart();
+      logMsg(`Curva do Banco #${bData.bank} ('${bData.name}') gravada em [${mode}] carregada no gráfico!`);
+    }
+
+    function renderDeviceMemoryCards() {
+      const container = document.getElementById('deviceMemoryCardsContainer');
+      if (!container) return;
+      const now = new Date();
+      const clockEl = document.getElementById('liveClockLabel');
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString();
+
+      const modesMeta = [
+        { key: 'tc421_usb', title: 'TC421 via USB (0483:5750)', color: 'var(--accent)' },
+        { key: 'tc420_usb', title: 'TC420 via USB (0888:4000)', color: 'var(--ch2)' },
+        { key: 'tc421_wifi', title: 'TC421 via Wi-Fi (UDP 5000)', color: 'var(--success)' }
+      ];
+
+      container.innerHTML = modesMeta.map(m => {
+        const st = deviceMemoryState[m.key] || { last_sync: null, last_upload: null, banks: {} };
+        const bankKeys = Object.keys(st.banks || {}).sort((a, b) => parseInt(a) - parseInt(b));
+
+        if (!bankKeys.length) {
+          return `
+            <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong style="color:${m.color}; font-size:0.9rem;">${m.title}</strong>
+                  <span style="font-size:0.72rem; background:#1e293b; padding:2px 8px; border-radius:99px; color:var(--text-muted);">Sem registro</span>
+                </div>
+                <p style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;">
+                  Nenhum perfil gravado ainda por este painel (ou memória foi limpa).
+                </p>
+              </div>
+              <div style="font-size:0.74rem; color:var(--text-muted); border-top:1px solid var(--border); padding-top:8px;">
+                Último Sync Relógio: <b>${st.last_sync || 'Nunca'}</b>
+              </div>
+            </div>
+          `;
+        }
+
+        if (!st.banks[selectedActiveBankByMode[m.key]]) {
+          selectedActiveBankByMode[m.key] = bankKeys[0];
+        }
+        const activeKey = selectedActiveBankByMode[m.key];
+        const activeBank = st.banks[activeKey];
+        const liveCh = computeRealtimeChannelOutput(activeBank.steps);
+
+        return `
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong style="color:${m.color}; font-size:0.9rem;">${m.title}</strong>
+              <span style="font-size:0.72rem; background:rgba(16,185,129,0.15); color:#34d399; padding:3px 9px; border-radius:99px; font-weight:600;">
+                ✔️ ${bankKeys.length} Ciclo(s) Gravado(s)
+              </span>
+            </div>
+
+            <!-- Lista de Bancos Gravados no Aparelho -->
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <span style="font-size:0.74rem; color:var(--text-muted);">Bancos na memória do aparelho (clique para inspecionar):</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                ${bankKeys.map(bk => {
+                  const b = st.banks[bk];
+                  const isSel = bk === activeKey;
+                  return `
+                    <button class="btn ${isSel ? 'btn-primary' : 'btn-ghost'} btn-sm"
+                      onclick="selectedActiveBankByMode['${m.key}']='${bk}'; renderDeviceMemoryCards();"
+                      title="Gravado em ${b.uploaded_at} (${b.acks} confirmações)">
+                      Banco #${b.bank}: ${b.name}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Saída Estimada Agora (CH1..CH5) -->
+            <div style="background:#0b101d; border:1px solid var(--border); border-radius:8px; padding:10px;">
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">
+                <span>⚡ Potência no Banco #${activeBank.bank} (<b>${activeBank.name}</b>) AGORA:</span>
+                <span>ACKs: ${activeBank.acks}/48</span>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:6px; text-align:center;">
+                ${[1, 2, 3, 4, 5].map(c => `
+                  <div style="background:var(--bg-surface); border:1px solid var(--border); border-radius:6px; padding:6px 4px;">
+                    <div style="font-size:0.7rem; color:var(--ch${c}); font-weight:700;">CH${c}</div>
+                    <div style="font-size:0.95rem; font-weight:700; margin-top:2px;">${liveCh[c - 1]}%</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:8px; font-size:0.73rem; color:var(--text-muted); flex-wrap:wrap; gap:8px;">
+              <div>
+                <div>Gravado: <b>${activeBank.uploaded_at}</b></div>
+                <div>Relógio Sync: <b>${st.last_sync || 'Recente'}</b></div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="loadBankIntoEditor('${m.key}', '${activeKey}')">
+                📈 Ver Curva no Gráfico
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      initDefaultSteps();
+      renderTable();
+      drawChart();
+
+      const canvas = document.getElementById('curveCanvas');
+      canvas.addEventListener('mousedown', (e) => { isDraggingChart = true; applyCanvasPointer(e); });
+      window.addEventListener('mousemove', (e) => { if (isDraggingChart) applyCanvasPointer(e); });
+      window.addEventListener('mouseup', () => {
+        if (isDraggingChart) { isDraggingChart = false; renderTable(); }
+      });
+
+      await fetchProfilesList();
+      await fetchDeviceMemoryState();
+      await scanDevices();
+      setInterval(renderDeviceMemoryCards, 5000);
+    });
+  </script>
+</body>
+</html>
